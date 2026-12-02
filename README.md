@@ -12,6 +12,7 @@ Adım 6: İlanlar JSON dosyasından yüklendi.
 Adım 7: Alan filtresi ve ilan araması eklendi.
 Adım 8: Başvurulacaklar listesi localstorage ile saklandı.
 Adım 9: Veri yükleme kodu es modülüne taşındı.
+Adım 10: Sayfa dekorasyonu.
 
 
 Yapay zekadan ödev yönergesini anlamak, kod üzerinde adım adım çalışmak ve hataları açıklamak için kulandım.
