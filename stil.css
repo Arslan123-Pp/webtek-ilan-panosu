@@ -4,7 +4,22 @@
 }
 
 h1, h2, a, button {
+  text-align: center;
   color: var(--ana);
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
 }
 
 #ilanlar {
@@ -13,4 +28,46 @@ h1, h2, a, button {
   gap: 16px;
   padding: 0;
   list-style: none;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6f6;
+}
+
+main {
+  max-width: 900px;
+  margin: 30px auto;
+}
+
+section {
+  margin-bottom: 20px;
+  padding: 20px;
+  border-radius: 10px;
+  background: white;
+}
+
+#basvuru {
+  display: grid;
+  gap: 8px;
+}
+
+input,
+select {
+  padding: 8px;
+}
+
+#ilanlar .kart {
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+button {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 5px;
+  color: white;
+  background: var(--ana);
 }
