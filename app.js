@@ -7,6 +7,7 @@ const $ = (secici) => document.querySelector(secici);
 const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", sistem: "Sistem" };
 
 let ilanlar = [];
+let basvuracaklarim = JSON.parse(localStorage.getItem("basvuracaklarim") || "[]");
 
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
@@ -33,7 +34,14 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
-  li.append(baslik, firma, bilgi, aciklama);
+  const dugme = document.createElement("button");
+  dugme.type = "button";
+  dugme.className = "basvur";
+
+  const kayitli = basvuracaklarim.includes(Number(ilan.id));
+  dugme.textContent = kayitli ? "Listemden çıkar" : "Listeme ekle";
+
+  li.append(baslik, firma, bilgi, aciklama, dugme);
   return li;
 }
 
@@ -42,6 +50,7 @@ function ciz(liste) {
   $("#ilanlar").replaceChildren(...liste.map(kart));
   if (liste.length === 0) durum("bos", "Gösterilecek ilan yok.");
   else durum("veri", `${liste.length} ilan`);
+  $("#liste-sayisi").textContent = `Başvuracaklarım: ${basvuracaklarim.length}`;
 }
 function filtrele() {
     const alan = document.querySelector("#alan").value;
@@ -54,10 +63,31 @@ function filtrele() {
     });
 
     ciz(sonuc);
-  }
+}
 
 document.querySelector("#alan").addEventListener("change", filtrele);
 document.querySelector("#arama").addEventListener("input", filtrele);
+$("#ilanlar").addEventListener("click", (olay) => {
+  const dugme = olay.target.closest(".basvur");
+  if (!dugme) return;
+
+  const id = Number(dugme.closest("li").dataset.id);
+
+  if (basvuracaklarim.includes(id)) {
+    basvuracaklarim = basvuracaklarim.filter(
+      (kayitliId) => kayitliId !== id
+    );
+  } else {
+    basvuracaklarim.push(id);
+  }
+
+  localStorage.setItem(
+    "basvuracaklarim",
+    JSON.stringify(basvuracaklarim)
+  );
+
+  filtrele();
+});
 
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
