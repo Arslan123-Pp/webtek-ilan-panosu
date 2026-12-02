@@ -1,0 +1,8 @@
+:root {
+  --ton: 198;
+  --ana: hsl(var(--ton) 60% 35%);
+}
+
+h1, h2, a, button {
+  color: var(--ana);
+}
